@@ -114,6 +114,7 @@ dialog{width:min(620px,96vw);max-height:92vh;border:0;padding:0;background:var(-
 .dh{grid-template-columns:66px minmax(0,1fr) auto}.dh svg{width:66px;height:80px}.dh h2{font-size:32px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{color:inherit;text-decoration:none;display:inline-block}a.btn.on{color:#fff}
+.figswap{position:absolute;right:8px;bottom:34px;z-index:6;background:#0009;color:#ece8df;border:0;padding:3px 8px;font:600 10px var(--b)}
 </style></head><body>
 <header class="hero" id="hero"></header>
 <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#ece8df" d="M0 18 40 9 75 20 130 7 170 16 230 4 290 19 330 12 390 22 450 6 520 17 570 10 640 23 700 8 760 15 820 3 880 20 940 11 1010 21 1070 6 1130 17 1200 9V34H0Z"/></svg>
@@ -147,13 +148,28 @@ const MAN=`<svg class="man" viewBox="0 0 320 380" aria-hidden="true">
 <path fill="#5a3826" d="M162 32q34 0 34 40 0 22-14 34l-20 10-20-10q-14-12-14-34 0-40 34-40Z"/>
 <path fill="#151011" d="M126 72q-6-50 36-50t36 50l-9-20q-28 10-55-2Z"/><path fill="#151011" d="M135 94q27 20 54 0l-7 14-20 10-20-10Z"/>
 <path fill="#f3efe6" d="M148 122l14 16 14-16 8 6-14 24-8-12-8 12-14-24Z"/></svg>`;
+const WOMAN=`<svg class="man" viewBox="0 0 320 380" aria-hidden="true">
+<path fill="#0c0909" d="M84 268h156l8 112h-16l-10-92h-120l-10 92H76Z"/>
+<path fill="#151011" d="M160 26q46 0 48 52l8 66q-14 16-30 8l-4-40h-44l-4 40q-16 8-30-8l8-66q2-52 48-52Z"/>
+<path fill="#4a2f20" d="M106 318l24 2-4 46-18 0ZM192 320l24-2-2 48-18 0Z"/>
+<path fill="#d9d4c8" d="M96 362h34l4 16H82ZM192 362h34l14 16h-48Z"/>
+<path fill="#8c1c1c" d="M122 204h78l38 50 8 72q-84 22-170 0l8-72Z"/>
+<path fill="#6e1414" d="M162 214l34 110q24-2 50 2l-8-72-38-50Z"/>
+<path fill="#f3efe6" d="M128 120q34-16 66 0l26 24 12 66-26 8-10-44-6 40q-28 12-58 0l-6-40-10 44-26-8 12-66Z"/>
+<path fill="#4a2f20" d="M90 214l24 6 36 42-8 12-20-8-32-40ZM232 214l-24 6-36 42 8 12 20-8 32-40ZM142 260l20-6 22 6-8 20-26 0Z"/>
+<path fill="#4a2f20" d="M150 96h22l3 28-14 10-14-10Z"/>
+<path fill="#5a3826" d="M161 38q30 0 30 38 0 20-12 31-18 14-36 0-12-11-12-31 0-38 30-38Z"/>
+<path fill="#151011" d="M128 74q-2-42 33-42t33 42q-30-6-44-28-6 20-22 28Z"/><circle cx="161" cy="24" r="17" fill="#151011"/>
+<circle cx="131" cy="92" r="4" fill="#e0b354"/><circle cx="191" cy="92" r="4" fill="#e0b354"/>
+<path fill="#e0b354" d="M146 122q15 20 30 0l-3-2q-12 15-24 0Z"/></svg>`;
+function herFig(){try{return (store.fig||(/porsh|stephanie|huld|\b(lady|sis|sister|mrs|mama|dcns|deaconess)\b/i.test(me)?"w":"m"))=="w"}catch{return false}}
 function stage(){const beams=[[0,"#7a2a22"],[300,"#3a2b3f"],[600,"#1f3a52"],[900,"#6a4a1c"]];
 return `<svg class="stage" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${beams.map(([x,c],i)=>`<g><rect x="${x+2}" width="296" height="${420+i%2*70}" fill="${c}"/><path fill="#fff" opacity=".13" d="M${x+150} 0 ${x+40} ${420+i%2*70}H${x+200}Z"/><circle cx="${x+150}" cy="20" r="11" fill="#fff6dc"/><circle cx="${x+150}" cy="20" r="34" fill="#fff6dc" opacity=".2"/><path fill="#0d090a" opacity=".55" d="M${x+40+i*22} ${420+i%2*70}q8-90 50-102-34-18-30-56t36-38q34 2 34 40t-28 54q52 12 60 102Z"/></g>`).join("")}<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#140f10" stop-opacity="0"/><stop offset=".8" stop-color="#140f10"/></linearGradient><rect width="1200" height="700" fill="url(#fade)"/></svg>`}
 function hero(){const turn=D.p.filter(p=>p.s=="turn"),rest=D.p.filter(p=>p.s!="turn"),r=rnd("flock");
 const slots=[[24,30],[74,27],[13,45],[86,43],[31,56],[69,55],[14,68],[86,66],[47,22],[62,37],[37,39],[80,78],[72,91],[92,90]];
 const big=turn.slice(0,slots.length).map((p,i)=>`<button class="bird big" data-id="${p.id}" aria-label="${E(p.n)}, your turn" style="left:${slots[i][0]}%;top:${slots[i][1]}%;animation-delay:-${i*.7}s">${birdSVG("#efe9dd","#b9302a")}<span>${E(first(p))}</span></button>`).join("");
 const small=rest.filter(p=>p.m.length).map((p,i)=>{let x=3+r()*94,y=9+r()*65;if(x>37&&x<63&&y>38)x=x<50?x-24:x+24;const flip=x>50;return `<button class="bird small" tabindex="-1" data-id="${p.id}" aria-label="${E(p.n)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;animation-delay:-${(r()*6).toFixed(1)}s"><div style="${flip?"transform:scaleX(-1)":""}">${p.s=="wait"?birdSVG("#4c4447","#161113"):p.s=="quiet"?birdSVG("#c99a3f","#8a6420"):p.s=="done"?birdSVG("#4f9a6c","#23553a"):birdSVG("#999","#666")}</div><span>${E(p.n)}</span></button>`}).join("");
-$("#hero").innerHTML=stage()+`<div class="strip"><span>Updated ${E(D.at)}</span><span>${D.p.length} youth · ${turn.length} waiting on you</span></div><h1 class="word">FLOCK</h1>${MAN}<div class="verse"><p>“Be thou diligent to know the state of thy flocks.”</p><i>Proverbs 27:23</i></div>`+small+big}
+$("#hero").innerHTML=stage()+`<div class="strip"><span>Updated ${E(D.at)}</span><span>${D.p.length} youth · ${turn.length} waiting on you</span></div><h1 class="word">FLOCK</h1>${herFig()?WOMAN:MAN}<button class="figswap" data-fig="1">Change shepherd</button><div class="verse"><p>“Be thou diligent to know the state of thy flocks.”</p><i>Proverbs 27:23</i></div>`+small+big}
 /* ---------- scenes ---------- */
 function headArt(turn){const poly=[[255,40],[370,48],[455,110],[490,200],[484,262],[540,345],[548,372],[505,388],[507,420],[490,438],[505,455],[483,478],[484,515],[462,545],[410,552],[382,570],[388,640],[190,640],[196,520],[130,440],[105,330],[118,200],[170,100]];
 const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[d,e]=poly[j];if((b>y)!=(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
@@ -273,7 +289,7 @@ function hero(){const turn=D.p.filter(p=>p.s=="turn"),r=rnd("flock");
  const slots=[[24,30],[74,27],[13,45],[86,43],[31,56],[69,55],[14,68],[86,66],[47,22],[62,37],[37,39],[80,78],[72,91],[92,90]];
  const big=turn.slice(0,slots.length).map((p,i)=>`<button class="bird big" data-id="${p.id}" aria-label="${E(p.n)}, reach them" style="left:${slots[i][0]}%;top:${slots[i][1]}%;animation-delay:-${i*.7}s">${birdSVG("#efe9dd","#b9302a")}<span>${E(first(p))}</span></button>`).join("");
  const small=D.p.filter(p=>p.s!="turn"&&p.m.length).slice(0,60).map(p=>{let x=3+r()*94,y=9+r()*65;if(x>37&&x<63&&y>38)x=x<50?x-24:x+24;return `<button class="bird small" tabindex="-1" data-id="${p.id}" aria-label="${E(p.n)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;animation-delay:-${(r()*6).toFixed(1)}s"><div style="${x>50?"transform:scaleX(-1)":""}">${birdSVG("#4c4447","#161113")}</div></button>`}).join("");
- $("#hero").innerHTML=stage()+`<div class="strip"><span>For the youth leaders</span><span>${D.p.length} youth · ${turn.length} for you</span></div><h1 class="word">FLOCK</h1>${MAN}<div class="verse"><p>“Be thou diligent to know the state of thy flocks.”</p><i>Proverbs 27:23</i></div>`+small+big}
+ $("#hero").innerHTML=stage()+`<div class="strip"><span>For the youth leaders</span><span>${D.p.length} youth · ${turn.length} for you</span></div><h1 class="word">FLOCK</h1>${herFig()?WOMAN:MAN}<button class="figswap" data-fig="1">Change shepherd</button><div class="verse"><p>“Be thou diligent to know the state of thy flocks.”</p><i>Proverbs 27:23</i></div>`+small+big}
 const scene=body;
 body=function(){
  if(!D.p.length)return `<div class="quiz" style="margin-top:18px">${loaded?"This page is only for the youth leaders. Sign in with the account you were invited with. If you still see this, ask Dcn Andy to add you.":"Gathering the flock…"}</div>`;
@@ -347,6 +363,7 @@ async function unlock(code){const base=await crypto.subtle.importKey("raw",new T
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-tn]");if(!b)return;try{await navigator.clipboard.writeText("+1"+b.dataset.tn);say("Number copied. Open Messages, start a new text and paste it. Copy message gives you the words.")}catch{say("Press and hold the number below to copy it, then text them from Messages.")}});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-dname]");if(!b)return;const v=$("#dname").value.trim();if(!v)return;await db.doc("leaders/"+uid).set({name:v});me=v;leaders[uid]={name:v};draw();open_(b.dataset.dname)});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-flag]");if(!b)return;const id=b.dataset.p,old=tags[id]||{},v={d:old.d||[],f:old.f==b.dataset.flag?"":b.dataset.flag,by:me||"A leader"};await db.doc("tags/"+id).set(v);tags[id]=v;draw();open_(id)});
+document.addEventListener("click",e=>{if(!e.target.closest("[data-fig]"))return;store.fig=herFig()?"m":"w";keep();draw()});
 function gate(msg){$("#main").innerHTML=`<div class="quiz" style="margin-top:18px"><h3>Leaders' passcode</h3><p>Ask Dcn Andy if you do not have it.</p><input id="code" autocapitalize="characters" autocomplete="off" aria-label="Passcode"> <button class="btn on" id="go">Open</button><p role="status">${msg||""}</p></div>`;
  const go=async()=>{$("#go").textContent="Opening…";try{await unlock($("#code").value.replace(/\s/g,"").toUpperCase())}catch{gate("That passcode did not work.")}};
  $("#go").onclick=go;$("#code").onkeydown=e=>{if(e.key=="Enter")go()};location.hash="";setTimeout(()=>$("#main").scrollIntoView(),50)}
