@@ -123,7 +123,7 @@ a.btn{color:inherit;text-decoration:none;display:inline-block}a.btn.on{color:#ff
 const D={at:"",p:[],f:[],u:[]};
 const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ST={turn:"Your turn",wait:"Waiting on them",done:"Closed well",quiet:"No reply yet",new:"Never texted"};
-const DREAM=[["english","English service","Youth woven into the English service"],["midweek","Midweek service","A second place to gather"],["prayer","Prayer house","Prayer built into the week"],["big","Big youth","Room for many more"],["campus","Campuses","Who could carry it elsewhere"]];
+const DREAM=[["english","English service","Youth woven into the English service"],["midweek","Midweek service","A second place to gather"],["prayer","Prayer house","Prayer built into the week"],["big","Big youth","Room for many more"],["campus","Campuses","Who could carry it elsewhere"],["wc2","WC² · Worcester City Church","The final goal"]];
 const $=s=>document.querySelector(s);
 let db=null,notes={},tab="now",q="",filt="all",page=0,quiz=null,score=[0,0],skyN=6,silent="quiet";
 const note=p=>notes[p.id]||{};
@@ -196,7 +196,7 @@ function sky(p){return `<article class="sky"><button class="who" data-id="${p.id
 const SEAT=(p,side)=>{const r=rnd(p.id+"s"),c=TONES[r()*TONES.length|0],h=["#171212","#2a1b12","#0e0c0d"][r()*3|0];
 const skin=["#4a2f20","#6b442c","#8a5a3a","#3a2418"][r()*4|0],hy=34+r()*8,puff=r()<.4;
 return `<button class="seat ${side}" data-id="${p.id}"><svg viewBox="0 0 120 100" aria-hidden="true"><g ${side=="r"?'transform="translate(120 0) scale(-1 1)"':""}><path fill="#141112" d="M30 6Q2 14 2 50t28 44l26-8V14Z"/><path fill="${c}" d="M34 8Q62 4 66 28L68 50 66 72Q62 96 34 92Q20 74 20 50T34 8Z"/><path fill="#fff" opacity=".16" d="M34 8Q62 4 66 28L68 50H44Z"/><path stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M48 16 76 ${16+r()*8} 100 ${hy}M48 84 76 ${84-r()*8} 100 ${100-hy}"/><ellipse cx="106" cy="${hy+3}" rx="8" ry="6" fill="${skin}"/><ellipse cx="106" cy="${97-hy}" rx="8" ry="6" fill="${skin}"/><ellipse cx="46" cy="29" rx="5" ry="4" fill="${skin}"/><ellipse cx="46" cy="71" rx="5" ry="4" fill="${skin}"/><ellipse cx="68" cy="50" rx="9" ry="12" fill="${skin}"/><circle cx="51" cy="50" r="22" fill="${h}"/>${puff?`<circle cx="32" cy="50" r="12" fill="${h}"/>`:`<path stroke="#fff" opacity=".16" stroke-width="2" fill="none" d="M38 38Q52 28 66 42M36 50H68M38 62Q52 72 66 58"/>`}</g></svg><b>${E(p.n)}</b><small>${ago(p)}</small></button>`};
-function road(){const X=[80,250,420,590,760,930],yAt=x=>322-(x-70)*.15+Math.sin(x/110)*7,r=rnd("glit"),xs=[...Array(23)].map((_,i)=>i*50);
+function road(){const X=[70,222,368,514,660,806,968],yAt=x=>322-(x-70)*.15+Math.sin(x/110)*7,r=rnd("glit"),xs=[...Array(23)].map((_,i)=>i*50);
 const line=f=>xs.map((x,i)=>`${i?"L":"M"}${x} ${f(x).toFixed(1)}`).join("");
 const leaves=(top,bot,n)=>{let o="";for(let i=0;i<n;i++){const t=(i+r()*.6)/n,off=r()*9;o+=`<path d="${line(x=>top(x)+(bot(x)-top(x))*t+Math.sin(x/(23+off*4)+i)*2.4+(r()-.5)*3)}" stroke="${["#f3dfb2","#cfab72","#8d6a3c","#5d4222","#e6c992"][r()*5|0]}" stroke-width="${(.8+r()*2.6).toFixed(1)}" fill="none"/>`}return o};
 const band=(t,b)=>line(t)+xs.slice().reverse().map(x=>`L${x} ${b(x)}`).join("")+"Z";
@@ -213,7 +213,7 @@ return `<div class="scroller"><svg class="road" viewBox="0 0 1100 500"><linearGr
 <path fill="#33210f" opacity=".82" d="${band(wallB,road0)}"/>
 <path fill="#f3e3bd" d="${band(road0,road1)}"/>${words}
 <path fill="#b08a55" d="${band(road1,x=>510)}"/>${leaves(road1,x=>500,34)}<path d="${line(road1)}" stroke="#fff0c9" stroke-width="6" fill="none"/><rect y="340" width="1100" height="160" fill="url(#sh)"/>
-${DREAM.map(([k,t],i)=>{const x=X[i+1],y=yAt(x)+30;return `<path stroke="#f7e6bd" stroke-width="2" d="M${x} ${y}v62"/><path fill="#8c1c1c" d="M${x-64} ${y+58}h128l-10 15 10 15h-128l10-15Z"/><text x="${x}" y="${y+78}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${t}</text>`}).join("")}<text x="20" y="484" font-size="15" font-weight="800" fill="#fff8e6">Start: ${D.p.length-tagged.length} not placed yet</text>${riders}${gl}</svg></div>`}
+${DREAM.map(([k,t],i)=>{const x=X[i+1],y=yAt(x)+30;return `<path stroke="#f7e6bd" stroke-width="2" d="M${x} ${y}v62"/><path fill="#8c1c1c" d="M${x-64} ${y+58}h128l-10 15 10 15h-128l10-15Z"/><text x="${x}" y="${y+78}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${k=="wc2"?"WC² CITY CHURCH":t}</text>`}).join("")}<text x="20" y="484" font-size="15" font-weight="800" fill="#fff8e6">Start: ${D.p.length-tagged.length} not placed yet</text>${riders}${gl}</svg></div>`}
 function body(){
  const turn=D.p.filter(p=>p.s=="turn").sort((a,b)=>(b.ask?1:0)-(a.ask?1:0));
  if(tab=="now"){const owe=D.p.filter(p=>note(p).f),hk=D.p.filter(p=>p.h&&!p.kid&&p.s!="turn"&&p.s!="quiet");
