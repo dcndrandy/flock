@@ -324,9 +324,14 @@ open_=function(id){const p=by(id);if(!p)return;const c=claims[id],dlg=$("#dlg"),
  $("#x").onclick=()=>dlg.close();if(!dlg.open){dlg.showModal();dlg.scrollTop=0}};
 const say=m=>{const s=$("#msg");if(s)s.textContent=m};
 async function write(f){if(!db){say("Saving needs your invited account.");return false}try{await f();return true}catch{say("Not saved. Ask Dcn Andy to give you access to save.");return false}}
+const norm=n=>n.toLowerCase().replace(/^(sis|sister|bro|brother)\.?\s+/,"").trim();
+async function rejoin(v){await pull();const hit=Object.entries(leaders).find(([u,l])=>u!=uid&&norm(l.name)==norm(v));if(!hit)return v;
+ const old=uid;uid=store.uid=hit[0];keep();
+ for(const[id,c]of Object.entries(claims))if(c.u==old)await db.doc("claims/"+id).set({...c,u:uid});
+ if(leaders[old]){await db.doc("leaders/"+old).delete();delete leaders[old]}load();return hit[1].name}
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-claim],[data-release],[data-log],[data-fu],[data-tag],[data-name],[data-copy2]");if(!t)return;const x=t.dataset;
  if(x.copy2){try{await navigator.clipboard.writeText(opener(by(x.copy2)));t.textContent="Copied"}catch{t.textContent="Press and hold the message to copy"}}
- else if(x.name){const v=$("#myname").value.trim();if(!v)return;if(!db){t.textContent="Sign in first";return}try{await db.doc("leaders/"+uid).set({name:v});me=v;leaders[uid]={name:v};draw()}catch{t.textContent="Not saved. Ask Dcn Andy for access."}}
+ else if(x.name){let v=$("#myname").value.trim();if(!v)return;if(!db){t.textContent="Sign in first";return}try{v=await rejoin(v);await db.doc("leaders/"+uid).set({name:v});me=v;leaders[uid]={name:v};draw()}catch{t.textContent="Not saved. Ask Dcn Andy for access."}}
  else if(x.claim){if(!me){say("Save your name first, at the top of My people.");return}const v={u:uid,name:me};if(await write(()=>db.doc("claims/"+x.claim).set(v))){claims[x.claim]=v;draw();open_(x.claim)}}
  else if(x.release){if(await write(()=>db.doc("claims/"+x.release).delete())){delete claims[x.release];draw();open_(x.release)}}
  else if(x.log){if(!me){say("Save your name first, at the top of My people.");return}const v={p:x.p,u:uid,by:me,how:x.log,note:$("#note").value.trim()||(logs.find(l=>l.p==x.p&&l.u==uid&&l.how==x.log&&l.d==today())||{}).note||"",d:today(),ts:Date.now()};
@@ -361,7 +366,7 @@ async function unlock(code){const base=await crypto.subtle.importKey("raw",new T
  roster=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC",iv:un(SEALED.i)},k,un(SEALED.c))));
  if(!Array.isArray(roster))throw 0;loaded=true;store.code=code;keep();draw();pull()}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-tn]");if(!b)return;try{await navigator.clipboard.writeText("+1"+b.dataset.tn);say("Number copied. Open Messages, start a new text and paste it. Copy message gives you the words.")}catch{say("Press and hold the number below to copy it, then text them from Messages.")}});
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-dname]");if(!b)return;const v=$("#dname").value.trim();if(!v)return;await db.doc("leaders/"+uid).set({name:v});me=v;leaders[uid]={name:v};draw();open_(b.dataset.dname)});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-dname]");if(!b)return;let v=$("#dname").value.trim();if(!v)return;v=await rejoin(v);await db.doc("leaders/"+uid).set({name:v});me=v;leaders[uid]={name:v};draw();open_(b.dataset.dname)});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-flag]");if(!b)return;const id=b.dataset.p,old=tags[id]||{},v={d:old.d||[],f:old.f==b.dataset.flag?"":b.dataset.flag,by:me||"A leader"};await db.doc("tags/"+id).set(v);tags[id]=v;draw();open_(id)});
 document.addEventListener("click",e=>{if(!e.target.closest("[data-fig]"))return;store.fig=herFig()?"m":"w";keep();draw()});
 function gate(msg){$("#main").innerHTML=`<div class="quiz" style="margin-top:18px"><h3>Leaders' passcode</h3><p>Ask Dcn Andy if you do not have it.</p><input id="code" autocapitalize="characters" autocomplete="off" aria-label="Passcode"> <button class="btn on" id="go">Open</button><p role="status">${msg||""}</p></div>`;
