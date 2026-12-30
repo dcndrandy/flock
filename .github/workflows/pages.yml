@@ -6,12 +6,12 @@ permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}
 jobs:
   deploy:
-    runs-on: ubuntu-24.04-arm
+    runs-on: [self-hosted, flock-once]
     environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cp index.html .nojekyll site/
-      - uses: actions/upload-pages-artifact@v3
-        with: {path: site}
+      - run: mkdir site && cp index.html .nojekyll site/ && tar -cf artifact.tar -C site .
+      - uses: actions/upload-artifact@v4
+        with: {name: github-pages, path: artifact.tar}
       - id: d
         uses: actions/deploy-pages@v4
